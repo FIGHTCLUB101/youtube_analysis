@@ -1,0 +1,54 @@
+# Configuration for YouTube Video Analysis Pipeline
+# Intel i5-1135G7 Optimized Settings
+
+video:
+  target_fps: 2.5              # Extract 1 frame every 0.4 seconds
+  jpeg_quality: 85             # JPEG compression quality (0-100)
+  max_resolution: [1920, 1080] # Max frame resolution
+
+ocr:
+  engine: 'easyocr'            # OCR engine
+  languages: ['en']            # Languages to extract
+  skip_similar_frames: true    # Skip duplicate/similar frames
+  similarity_threshold: 0.95   # Frame similarity threshold
+
+chart_detection:
+  opencv_enabled: true         # Enable OpenCV detection
+  yolo_enabled: true           # Enable YOLOv8 detection
+  model: 'yolov8n'             # nano model for CPU
+  confidence_threshold: 0.5
+
+object_detection:
+  model: 'yolov8n'             # nano model for CPU
+  confidence_threshold: 0.5
+  max_detections: 100
+
+audio:
+  engine: 'whisper'
+  model_size: 'base'           # base model for balance
+  language: 'en'
+
+processing:
+  batch_size: 50               # Process 50 frames at once
+  num_workers: 4               # Parallel workers
+  save_checkpoint_every: 500   # Save every 500 frames
+  memory_limit_percent: 85     # Alert threshold
+
+output:
+  formats: ['json', 'jsonl', 'csv', 'sqlite']
+  compress: false
+  include_images: true
+
+logging:
+  level: 'INFO'                # DEBUG, INFO, WARNING, ERROR
+  save_logs: true
+  log_file: 'logs/processing.log'
+
+directories:
+  data: 'data'
+  downloads: 'data/downloads'
+  frames: 'data/frames'
+  analysis: 'data/analysis'
+  output: 'data/output'
+  logs: 'logs'
+  checkpoints: 'checkpoints'
