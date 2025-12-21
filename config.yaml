@@ -52,3 +52,5 @@ directories:
   output: 'data/output'
   logs: 'logs'
   checkpoints: 'checkpoints'
+transcription:
+  output_dir: 'data/transcription'

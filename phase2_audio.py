@@ -42,19 +42,18 @@ class AudioExtractor:
             # Build a sanitized output audio filename
             stem = video_path.stem
             safe_stem = self._sanitize_filename(stem)
-            audio_filename = f"{safe_stem}_audio.wav"
+            audio_filename = f"{safe_stem}_audio.mp3"
             audio_path = self.output_dir / audio_filename
             
             # FFmpeg command
             cmd = [
                 'ffmpeg',
                 '-i', str(video_path),
-                '-q:a', '9',                    # Quality (0-9, lower is better)
-                '-n',                            # Don't overwrite
                 '-acodec', 'libmp3lame',        # MP3 codec
-                '-ab', '192k',                   # Bitrate
+                '-ab', '192k',                   # Bitrate  
                 '-ar', '16000',                  # Sample rate (16kHz for Whisper)
                 '-ac', '1',                      # Mono (1 channel)
+                '-y',                            # Overwrite if exists
                 str(audio_path)
             ]
             

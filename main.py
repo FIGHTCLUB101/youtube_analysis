@@ -8,7 +8,10 @@ import json
 import sys
 from pathlib import Path
 from typing import Dict
-import yaml
+try:
+    import yaml
+except Exception as e:
+    raise ImportError("Missing module 'yaml' (PyYAML). Install it with 'pip install pyyaml' or 'pip install -r requirements.txt'") from e
 from datetime import datetime
 import time
 
